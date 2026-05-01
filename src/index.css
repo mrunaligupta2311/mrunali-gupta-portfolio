@@ -1,0 +1,29 @@
+ @tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg: #050505;
+  --panel: #111111;
+  --text: #EDEDED;
+  --muted: #9CA3AF;
+  --accent: #B31237;
+}
+body {
+  background: #000000 !important;
+  color: var(--text);
+}
+
+section {
+  background: transparent !important;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
