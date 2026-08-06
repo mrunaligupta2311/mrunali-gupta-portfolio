@@ -1,20 +1,27 @@
- import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import ProjectDetail from "./pages/ProjectDetail";
-import MainLayout from "./layouts/MainLayout";
-import ProjectsPage from "./pages/ProjectsPage";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
+import Hero from "./sections/Hero";
+import About from "./sections/About";
+import ToolsTech from "./sections/ToolsTech";
+import Projects from "./sections/Projects";
+import Contact from "./sections/Contact";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<Home />} />
-          <Route path="projects" element={<ProjectsPage />} />
-          <Route path="project/:id" element={<ProjectDetail />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <>
+      <Navbar />
+
+      <main>
+        <Hero />
+        <About />
+        <ToolsTech />
+        <Projects />
+        <Contact />
+      </main>
+
+      <Footer />
+    </>
   );
 }
 

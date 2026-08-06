@@ -1,68 +1,71 @@
-import Container from "../components/Container";
-import projects from "../data/projects";
+ import projects from "../data/projects";
 
 function Projects() {
   return (
-    <section className="py-32">
+    <section
+      id="projects"
+      className="mx-auto max-w-7xl px-6 py-24"
+    >
+      <div className="mb-14">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-blue-400">
+          Portfolio
+        </p>
 
-      <Container>
-
-        <h2 className="text-5xl font-bold mb-16">
-          Projects
+        <h2 className="text-4xl font-bold text-white md:text-5xl">
+          Featured Projects
         </h2>
+      </div>
 
-        <div className="space-y-20">
+      <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        {projects.map((project) => (
+          <div
+            key={project.id}
+            className="rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:border-blue-500"
+          >
+            <h3 className="mb-4 text-2xl font-bold text-white">
+              {project.name}
+            </h3>
 
-          {projects.map((p, i) => (
-            <div
-              key={p.id}
-              className="grid md:grid-cols-2 gap-10 items-center"
-            >
+            <div className="mb-6">
+              <h4 className="mb-2 font-semibold text-blue-400">
+                Purpose
+              </h4>
 
-              <div>
-                <p className="text-gray-500">0{i + 1}</p>
-
-                <h3 className="text-3xl font-semibold mt-2">
-                  {p.title}
-                </h3>
-
-                <p className="text-gray-400 mt-3">
-                  {p.description}
-                </p>
-
-                <div className="flex gap-3 mt-4 flex-wrap">
-                  {p.tech.map((t, idx) => (
-                    <span key={idx} className="text-xs px-3 py-1 bg-[#111] border border-white/10 rounded-full">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-6 flex gap-6 text-sm">
-
-                  <a href={p.live} target="_blank" className="text-red-500">
-                    Live
-                  </a>
-
-                  <a href={p.github} target="_blank" className="text-gray-400">
-                    GitHub
-                  </a>
-
-                </div>
-
-              </div>
-
-              <div className="h-56 bg-[#111] border border-white/10 rounded-xl flex items-center justify-center text-gray-500">
-                Preview
-              </div>
-
+              <ul className="space-y-2 text-slate-300">
+                {project.purpose.map((item, index) => (
+                  <li key={index}>• {item}</li>
+                ))}
+              </ul>
             </div>
-          ))}
 
-        </div>
+            <div className="mb-6">
+              <h4 className="mb-2 font-semibold text-blue-400">
+                Technologies
+              </h4>
 
-      </Container>
+              <div className="flex flex-wrap gap-2">
+                {project.technologies.map((tech, index) => (
+                  <span
+                    key={index}
+                    className="rounded-full bg-blue-600/20 px-3 py-1 text-sm text-blue-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
 
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex rounded-full bg-blue-600 px-5 py-2 font-semibold text-white transition hover:bg-blue-500"
+            >
+              Live Demo →
+            </a>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
